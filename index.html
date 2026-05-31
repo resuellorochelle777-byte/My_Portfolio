@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rochelle P. Resuello | Understanding the Self</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#556B2F,#A95C68);
+    min-height:100vh;
+    color:white;
+    overflow-x:hidden;
+}
+
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.08);
+    border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    padding:18px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:1.2rem;
+    font-weight:700;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    position:relative;
+    transition:.3s;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#FFD9DF;
+    left:0;
+    bottom:-5px;
+    transition:.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:120px 10%;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    flex:1;
+    min-width:300px;
+}
+
+.hero-text h3{
+    color:#FFE4E8;
+    margin-bottom:10px;
+}
+
+.hero-text h1{
+    font-size:4rem;
+    line-height:1.1;
+}
+
+.hero-text p{
+    margin-top:20px;
+    color:#f1f1f1;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:14px 28px;
+    border-radius:50px;
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(45deg,#708238,#C97D8A);
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+.hero-image{
+    flex:1;
+    text-align:center;
+    min-width:300px;
+}
+
+.hero-image img{
+    width:320px;
+    height:320px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid rgba(255,255,255,.3);
+    box-shadow:0 0 30px rgba(0,0,0,.3);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+
+.section{
+    max-width:1100px;
+    margin:60px auto;
+    padding:0 20px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.5rem;
+    margin-bottom:30px;
+}
+
+.glass{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:25px;
+    padding:30px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:20px;
+    padding:25px;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#FFE1E7;
+}
+
+.card p{
+    line-height:1.7;
+}
+
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:20px;
+}
+
+.tag{
+    padding:10px 20px;
+    border-radius:50px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.2);
+}
+
+
+footer{
+    text-align:center;
+    padding:40px;
+    margin-top:50px;
+}
+
+
+.hidden{
+    opacity:0;
+    transform:translateY(30px);
+    transition:all .8s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:768px){
+
+.hero-text h1{
+    font-size:2.7rem;
+}
+
+.nav-links{
+    gap:15px;
+    font-size:.9rem;
+}
+
+.hero-image img{
+    width:250px;
+    height:250px;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">Chelle's  </div>
+
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#identity">Identity</a>
+<a href="#strengths">Strengths</a>
+<a href="#journey">Journey</a>
+<a href="#goal">Goals</a>
+</div>
+</nav>
+</header>
+
+<section class="hero" id="about">
+
+<div class="hero-text">
+<h3>UNDERSTANDING THE SELF</h3>
+
+<h1>
+<span id="typing"></span>
+</h1>
+
+<p>
+Welcome to my little corner of the internet! This portfolio is where I share the things that make me, me. From my love for arts, creativity, and music to the lessons I've learned along the way, this space tells the story of my journey, growth, and dreams for the future. ENJOYYYT!MWAPS
+</p>
+
+<a href="#identity" class="btn">Explore More</a>
+</div>
+
+</section>
+
+<section class="section hidden" id="identity">
+
+<h2 class="section-title">My Identity</h2>
+
+<div class="glass">
+
+<p>
+<p>
+I am Rochelle P. Resuello, you can call me "Chi". A college student who values growth, perseverance, and meaningful connections with others. My experiences have taught me the importance of responsibility, kindness, and continuous learning. I believe that understanding myself is an ongoing journey that helps me build confidence, achieve my goals, and make a positive impact on the people around me.
+</p>
+
+<div class="tags">
+    <div class="tag">Lifelong Learner</div>
+    <div class="tag">Resilient</div>
+    <div class="tag">Responsible</div>
+    <div class="tag">Empathetic</div>
+    <div class="tag">Determined</div>
+</div>
+<section class="section hidden" id="personal-info">
+
+<h2 class="section-title">Personal Information</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Full Name</h3>
+<p>Rochelle Ponsaran Resuello</p>
+</div>
+
+<div class="card">
+<h3>Birthday</h3>
+<p>May 16, 2006</p>
+</div>
+
+<div class="card">
+<h3>Religion</h3>
+<p>Roman Catholic</p>
+</div>
+
+<div class="card">
+<h3>Height & Weight</h3>
+<p>4'11" • 43 kg</p>
+</div>
+
+<div class="card">
+<h3>Fun Fact About Me</h3>
+<p>
+One interesting thing about me is that I have blurry vision in my right eye and reduced hearing in my right ear. While these can sometimes be challenging, they have taught me to be more patient, adaptable, and appreciative of the little things in life. These experiences have become a part of who I am and remind me to stay positive and resilient every day.
+</p>
+</div>
+
+</div>
+
+</section>
+</div>
+
+</section>
+
+<<section class="section hidden" id="strengths">
+
+<h2 class="section-title">Strengths & Interests</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Me, Myself, and Personal Growth</h3>
+<p>
+I value self-discovery and continuous growth. I enjoy learning more about myself, improving my skills, and becoming a better version of who I am.
+</p>
+</div>
+
+<div class="card">
+<h3>Family</h3>
+<p>
+My family is one of my greatest sources of strength and inspiration. They motivate me to work hard, stay determined, and pursue my goals.
+</p>
+</div>
+
+<div class="card">
+<h3>Creativity</h3>
+<p>
+I enjoy expressing my ideas in creative ways and finding unique approaches to different situations and challenges.
+</p>
+</div>
+
+<div class="card">
+<h3>Learning</h3>
+<p>
+I love gaining new knowledge and experiences that help me grow academically, personally, and socially.
+</p>
+</div>
+
+<div class="card">
+<h3>Arts</h3>
+<p>
+I appreciate art as a form of self-expression and creativity. It allows me to explore ideas, emotions, and imagination.
+</p>
+</div>
+
+<div class="card">
+<h3>Listening to Music</h3>
+<p>
+Music helps me relax, stay motivated, and express my emotions. It is one of my favorite ways to unwind and enjoy my free time.
+</p>
+</div>
+
+</div>
+
+</section>
+</div>
+
+</section>
+
+<section class="section hidden" id="journey">
+
+<h2 class="section-title">My Journey</h2>
+
+<div class="glass">
+<p>
+My journey is a continuous process of learning, self-discovery, and personal growth. Throughout my life, I have encountered different experiences that have helped shape who I am today. As a student, I have faced challenges that tested my determination and resilience, but these experiences have taught me valuable lessons and helped me become stronger and more confident in myself.
+</p>
+
+<p style="margin-top:15px;">
+Along the way, I discovered my passion for creativity, arts, and self-expression. I enjoy exploring new ideas, learning new skills, and finding inspiration in the things I love, such as art and music. My family has always been one of my greatest sources of support and motivation, encouraging me to keep moving forward and strive for my goals.
+</p>
+
+<p style="margin-top:15px;">
+As I continue my journey, I remain committed to improving myself, embracing new opportunities, and learning from every experience. I believe that each step I take brings me closer to becoming the person I aspire to be and achieving the dreams I have for my future.
+</p>
+</div>
+
+</section>
+
+<section class="section hidden" id="goal">
+
+<h2 class="section-title">My Goals</h2>
+
+<div class="glass">
+<p>
+My goal is to successfully complete my education, continue developing my creativity and skills, and pursue my dreams with determination and passion. In the future, I aspire to become a graphic designer, where I can use my artistic abilities and imagination to create meaningful and visually appealing designs. I also hope to make my family proud, achieve personal growth, and become someone who can positively impact others through my work and achievements.
+</p>
+</div>
+
+</section>
+
+<footer>
+© 2026 Rochelle P. Resuello | Understanding the Self
+</footer>
+
+<script>
+
+
+const text = "Hi, I'm Rochelle P. Resuello";
+let i = 0;
+
+function typing(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing,100);
+    }
+}
+
+typing();
+
+
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".hidden").forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
